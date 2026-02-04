@@ -1,0 +1,54 @@
+{% extends 'main/base.html' %}
+{% block title %}Оставить отзыв{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Отзыв о курсе: {{ application.course_name }}</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <h5 class="alert-heading">Информация о заявке</h5>
+                    <hr>
+                    <p><strong>Курс:</strong> {{ application.course_name }}</p>
+                    <p><strong>Дата начала:</strong> {{ application.start_date|date:"d.m.Y" }}</p>
+                    <p><strong>Статус:</strong>
+                        <span class="badge bg-success">{{ application.get_status_display }}</span>
+                    </p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            Ваш отзыв о качестве образовательных услуг
+                        </label>
+                        {{ form.text }}
+                        {% if form.text.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.text.errors %}
+                                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Поделитесь вашими впечатлениями о курсе. Ваш отзыв поможет нам улучшить качество обучения.
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Оставить отзыв
+                        </button>
+                        <a href="{% url 'applications' %}" class="btn btn-outline-secondary">
+                            Назад к заявкам
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

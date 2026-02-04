@@ -1,0 +1,143 @@
+{% extends 'main/base.html' %}
+{% block title %}Новая музыкальная заявка{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Формирование музыкальной заявки</h4>
+                <small class="text-white">После отправки заявка получит статус "Новая" и будет направлена на рассмотрение администратору</small>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Название музыкального проекта/мероприятия *</label>
+                        {{ form.project_name }}
+                        {% if form.project_name.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.project_name.errors %}
+                                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Укажите название вашего проекта, концерта или мероприятия</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Дата мероприятия *</label>
+                        {{ form.event_date }}
+                        {% if form.event_date.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.event_date.errors %}
+                                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Выберите дату проведения мероприятия</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Жанр музыки *</label>
+                        {{ form.music_genre }}
+                        {% if form.music_genre.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.music_genre.errors %}
+                                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Формат участия *</label>
+                        {{ form.participation_format }}
+                        {% if form.participation_format.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.participation_format.errors %}
+                                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Описание проекта</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.description.errors %}
+                                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Опишите ваш проект, музыкальный стиль, цели участия и другую важную информацию</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Изображение проекта</label>
+                        {{ form.image }}
+                        {% if form.image.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.image.errors %}
+                                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Загрузите изображение, связанное с вашим проектом (афиша, логотип группы, фото участников)<br>
+                            <small class="text-muted">Допустимые форматы: JPG, JPEG, PNG, GIF, BMP. Максимальный размер: 5MB</small>
+                        </div>
+
+                        <div id="imagePreview" class="mt-2 d-none">
+                            <p class="mb-1">Предпросмотр:</p>
+                            <img id="preview" src="#" alt="Предпросмотр изображения" class="img-thumbnail" style="max-height: 200px; display: none;">
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-3 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-send me-2"></i>Создать заявку
+                        </button>
+                        <a href="{% url 'applications' %}" class="btn btn-outline-secondary">
+                            Назад к моим заявкам
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('id_event_date').min = today;
+
+    const imageInput = document.getElementById('id_image');
+    const imagePreview = document.getElementById('imagePreview');
+    const preview = document.getElementById('preview');
+
+    if (imageInput) {
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+
+                reader.addEventListener('load', function() {
+                    preview.src = reader.result;
+                    preview.style.display = 'block';
+                    imagePreview.classList.remove('d-none');
+                });
+
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+                imagePreview.classList.add('d-none');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
